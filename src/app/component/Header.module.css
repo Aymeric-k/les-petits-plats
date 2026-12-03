@@ -1,0 +1,57 @@
+.header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background-image: url('/images/HeaderBackground.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Voile noir à 30 % sur la photo (Figma : rgba(0,0,0,0.3)) */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Tout le contenu passe au-dessus du voile */
+.header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.header-large {
+  height: 667px;
+}
+
+.header-small {
+  height: 128px;
+}
+
+/* Logo : en haut à gauche, hors du flux (Figma : 69px / 51px, 207px de large) */
+.header > .logo {
+  position: absolute;
+  top: 51px;
+  left: 69px;
+  width: 207px;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .header-large {
+    height: auto;
+    min-height: 480px;
+    padding-top: 120px;
+    padding-bottom: 60px;
+  }
+
+  .header > .logo {
+    top: 32px;
+    left: 24px;
+    width: 160px;
+  }
+}
