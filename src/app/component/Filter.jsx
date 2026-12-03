@@ -1,0 +1,1 @@
+//props : id, string, isActive
