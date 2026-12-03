@@ -1,150 +1,103 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+/* ===== Contenu du hero (accueil) ===== */
+.title {
+  max-width: 890px;
+  margin-bottom: 30px;
+  font-family: var(--font-title);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
+/* ===== Barre de recherche =====
+   Si tu en fais un composant SearchBar plus tard,
+   déplace ces classes dans SearchBar.module.css. */
+.search {
   display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 954px;
+  height: 72px;
+  padding: 10px 10px 10px 35px;
+  border-radius: 11px;
+  background-color: var(--color-white);
+}
+
+.searchInput {
   flex: 1;
-  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  font-size: 16px;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-grey);
+}
+
+.searchButton {
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  flex-shrink: 0;
+  width: 51px;
+  height: 52px;
+  border-radius: 10px;
+  background-color: var(--color-black);
+  transition: background-color 0.2s;
 }
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+/* Survol : variante jaune du composant "Loop CTA" dans Figma */
+.searchButton:hover,
+.searchButton:focus-visible {
+  background-color: var(--color-yellow);
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
+/* ===== Grille des recettes (Figma : 3 x 380px, 48px entre colonnes, 66px entre lignes) ===== */
+.recipesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 380px);
   justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  column-gap: 48px;
+  row-gap: 66px;
+  padding: 60px 16px 80px;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+/* Lien qui entoure chaque carte : effet au survol et au focus clavier */
+.cardLink {
+  display: block;
+  border-radius: 21px;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.cardLink > article {
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.cardLink:hover > article,
+.cardLink:focus-visible > article {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 34px 30px rgba(0, 0, 0, 0.08);
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
+.cardLink:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 4px;
+}
 
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+@media (max-width: 1280px) {
+  .recipesGrid {
+    grid-template-columns: repeat(2, minmax(0, 380px));
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+@media (max-width: 768px) {
+  .title {
+    font-size: 28px;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .recipesGrid {
+    grid-template-columns: minmax(0, 380px);
   }
-}
-
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
 }
