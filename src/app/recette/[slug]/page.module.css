@@ -1,0 +1,104 @@
+.recipe {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 82px;
+  padding: 70px 90px;
+  background-color: var(--color-white);
+}
+
+.imageWrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 606px;
+  height: 738px;
+  overflow: hidden;
+  border-radius: 21px;
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* ===== Colonne de droite ===== */
+.details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: 26px;
+  font-weight: 400;
+  color: #000;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+  color: var(--color-grey);
+}
+
+/* Badge jaune du temps de préparation */
+.time {
+  padding: 5px 15px;
+  border-radius: 14px;
+  background-color: var(--color-yellow);
+  font-size: 16px;
+  color: var(--color-black);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 150px);
+  gap: 30px;
+  width: 100%;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+}
+
+.itemName {
+  font-weight: 500;
+  color: var(--color-black);
+}
+
+.itemQuantity {
+  color: var(--color-grey);
+}
+
+.description {
+  max-width: 597px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-black);
+}
+
+@media (max-width: 1024px) {
+  .recipe {
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 24px;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    height: 400px;
+  }
+}
