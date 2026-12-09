@@ -9,8 +9,58 @@
   background-size: cover;
   background-position: center;
 }
+.title {
+  max-width: 890px;
+  margin-bottom: 30px;
+  font-family: var(--font-title);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+}
 
-/* Voile noir à 30 % sur la photo (Figma : rgba(0,0,0,0.3)) */
+.search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 954px;
+  height: 72px;
+  padding: 10px 10px 10px 35px;
+  border-radius: 11px;
+  background-color: var(--color-white);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 16px;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-grey);
+}
+
+.searchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 51px;
+  height: 52px;
+  border-radius: 10px;
+  background-color: var(--color-black);
+  transition: background-color 0.2s;
+}
+
+.searchButton:hover,
+.searchButton:focus-visible {
+  background-color: var(--color-yellow);
+}
+
 .header::before {
   content: '';
   position: absolute;
@@ -18,7 +68,6 @@
   background-color: rgba(0, 0, 0, 0.3);
 }
 
-/* Tout le contenu passe au-dessus du voile */
 .header > * {
   position: relative;
   z-index: 1;
@@ -32,16 +81,59 @@
   height: 128px;
 }
 
-/* Logo : en haut à gauche, hors du flux (Figma : 69px / 51px, 207px de large) */
+/* Remplit tout l'écran au-dessus du footer, voile plus sombre (page 404) */
+.header-full {
+  flex: 1;
+  min-height: 667px;
+}
+
+.header-full::before {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.notFoundTitle {
+  margin-bottom: 20px;
+  font-family: var(--font-title);
+  font-size: 70px;
+  font-weight: 400;
+  text-align: center;
+  color: var(--color-yellow);
+}
+
+.notFoundText {
+  font-family: var(--font-title);
+  font-size: 40px;
+  text-align: center;
+  color: var(--color-white);
+}
+
+/* Le lien du logo est positionné ; l'image prend sa largeur */
 .header > .logo {
   position: absolute;
   top: 51px;
   left: 69px;
+  display: block;
   width: 207px;
+}
+
+.logo img {
+  width: 100%;
   height: auto;
 }
 
 @media (max-width: 768px) {
+  .title {
+    font-size: 28px;
+  }
+
+  .notFoundTitle {
+    font-size: 48px;
+  }
+
+  .notFoundText {
+    font-size: 24px;
+  }
+
   .header-large {
     height: auto;
     min-height: 480px;

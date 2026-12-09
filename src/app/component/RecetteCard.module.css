@@ -1,4 +1,3 @@
-/* ===== Carte recette (Figma : 380 x 731, radius 21) ===== */
 .card {
   display: flex;
   flex-direction: column;
@@ -9,7 +8,9 @@
   border-radius: 21px;
   background-color: var(--color-white);
   box-shadow: 0 4px 34px 30px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 /* ===== Image + badge temps ===== */
@@ -67,7 +68,6 @@
 .description {
   font-size: 14px;
   color: var(--color-black);
-  /* coupe le texte après 4 lignes avec "…" */
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
@@ -75,7 +75,6 @@
   overflow: hidden;
 }
 
-/* ===== Ingrédients : grille 2 colonnes ===== */
 .ingredients {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
