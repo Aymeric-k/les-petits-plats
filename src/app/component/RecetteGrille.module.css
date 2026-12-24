@@ -1,3 +1,30 @@
+/* ===== Barre au-dessus de la grille : 3 filtres à gauche, compteur à droite ===== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 1268px; /* largeur de la grille (1236px) + ses 16px de marge de chaque côté */
+  margin: 0 auto;
+  padding: 60px 26px 0;
+}
+
+.filters {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 65px;
+}
+
+.count {
+  flex-shrink: 0;
+  font-family: var(--font-title);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--color-black);
+}
+
 /* ===== Grille des recettes (Figma : 3 x 380px, 48px entre colonnes, 66px entre lignes) ===== */
 .recipesGrid {
   display: grid;
@@ -32,12 +59,27 @@
 }
 
 @media (max-width: 1280px) {
+  .toolbar {
+    max-width: 840px;
+  }
+
+  .filters {
+    gap: 24px;
+  }
+
   .recipesGrid {
     grid-template-columns: repeat(2, minmax(0, 380px));
   }
 }
 
 @media (max-width: 768px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 412px;
+    padding: 40px 16px 0;
+  }
+
   .recipesGrid {
     grid-template-columns: minmax(0, 380px);
   }

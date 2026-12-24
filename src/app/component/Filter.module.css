@@ -1,0 +1,159 @@
+/* Colonne d'un filtre : le menu, puis les tags sélectionnés en dessous */
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  width: 195px;
+}
+
+/* Réserve la place du bouton fermé ; le menu ouvert passe par-dessus la grille */
+.dropdownWrapper {
+  position: relative;
+  height: 56px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  overflow: hidden;
+  border-radius: 11px;
+  background-color: var(--color-white);
+}
+
+/* ===== Bouton titre + chevron ===== */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 17px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-black);
+  text-align: left;
+}
+
+.chevron {
+  transition: transform 0.2s;
+}
+
+/* À ajouter sur .dropdown quand le menu est ouvert */
+.open .chevron {
+  transform: rotate(180deg);
+}
+
+/* ===== Contenu du menu ouvert ===== */
+.panel {
+  padding-bottom: 13px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin: 0 16px 24px;
+  padding: 0 8px;
+  border: 1px solid #c6c6c6;
+  border-radius: 2px;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--color-black);
+  outline: none;
+}
+
+.clearButton {
+  display: flex;
+  padding: 2px;
+}
+
+/* Tags sélectionnés, en haut du menu */
+.selectedList,
+.list {
+  list-style: none;
+}
+
+.selectedList {
+  margin-bottom: 13px;
+}
+
+.selectedItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  background-color: var(--color-yellow);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.removeButton {
+  display: flex;
+}
+
+/* Tags disponibles : liste qui défile */
+.list {
+  max-height: 202px;
+  overflow-y: auto;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  padding: 6px 16px;
+  font-size: 14px;
+  color: var(--color-black);
+  text-align: left;
+}
+
+.item:hover,
+.item:focus-visible {
+  background-color: var(--color-yellow);
+  outline: none;
+}
+
+/* Majuscule en tête de chaque tag (la donnée reste en minuscules) */
+.selectedItem span,
+.item,
+.tag span {
+  display: block;
+}
+
+.selectedItem span::first-letter,
+.item::first-letter,
+.tag span::first-letter {
+  text-transform: uppercase;
+}
+
+/* ===== Tags jaunes sous le filtre ===== */
+.tags {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 18px;
+  border-radius: 10px;
+  background-color: var(--color-yellow);
+  font-size: 14px;
+  color: #000;
+}
+
+.tagRemove {
+  display: flex;
+  flex-shrink: 0;
+}

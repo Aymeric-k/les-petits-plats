@@ -3,11 +3,13 @@ import Link from 'next/link'
 import RecetteCard from './RecetteCard'
 import { useState } from 'react'
 import styles from './RecetteGrille.module.css'
+import Filter from './Filter'
 
 export default function RecetteGrille({ recipes }) {
   const normaliserTexte = (texte) => {
     return texte.toLowerCase()
   }
+
   const [filterListe, setFilterListe] = useState({
     ingredients: [],
     appliance: [],
@@ -60,23 +62,51 @@ export default function RecetteGrille({ recipes }) {
   const ustensilsDisponible = recetteUstensilsUnique.filter((ustensilsUnique) => {
     return !filterListe.ustensils.includes(ustensilsUnique)
   })
+  const FilterOptions = [
+    { type: 'ingredients', title: 'Ingredient', tags: ingredientsDisponible },
+    { type: 'ustensils', title: 'Ustensiles', tags: ustensilsDisponible },
+    { type: 'appliance', title: 'Appliance', tags: applianceDisponible },
+  ]
   const ajouterTag = (type, tag) => {
     setFilterListe({ ...filterListe, [type]: [...filterListe[type], tag] })
   }
-
+  const retirerTag = (type, tag) => {
+    setFilterListe({
+      ...filterListe,
+      [type]: filterListe[type].filter((filter) => filter !== tag),
+    })
+  }
   return (
-    <div className={styles.recipesGrid}>
-      {recetteFiltre.map((recipe) => (
-        <Link href={`/recette/${recipe.slug}`} key={recipe.slug} className={styles.cardLink}>
-          <RecetteCard
-            description={recipe.description}
-            ingredients={recipe.ingredients}
-            image={recipe.image}
-            time={recipe.time}
-            name={recipe.name}
-          />
-        </Link>
-      ))}
-    </div>
+    <>
+      <div className={styles.toolbar}>
+        <div className={styles.filters}>
+          {FilterOptions.map((option, key) => (
+            <Filter
+              key={key}
+              title={option.title}
+              tagsAvailable={option.tags}
+              ajouterTag={ajouterTag}
+              type={option.type}
+              filterListe={filterListe}
+              retirerTag={retirerTag}
+            />
+          ))}
+        </div>
+        <p className={styles.count}></p>
+      </div>
+      <div className={styles.recipesGrid}>
+        {recetteFiltre.map((recipe) => (
+          <Link href={`/recette/${recipe.slug}`} key={recipe.slug} className={styles.cardLink}>
+            <RecetteCard
+              description={recipe.description}
+              ingredients={recipe.ingredients}
+              image={recipe.image}
+              time={recipe.time}
+              name={recipe.name}
+            />
+          </Link>
+        ))}
+      </div>
+    </>
   )
 }
