@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import styles from './Filter.module.css'
 import Image from 'next/image'
-
+import normaliserTexte from '../utils/normaliserTexte'
 export default function Filter({
   title,
   tagsAvailable,
@@ -12,6 +12,10 @@ export default function Filter({
   retirerTag,
 }) {
   const [toggleOpen, setToggleOpen] = useState(false)
+  const [research, setResearch] = useState('')
+  const tagsAvailableFiltered = tagsAvailable.filter((tag) =>
+    tag.includes(normaliserTexte(research))
+  )
   return (
     <div className={styles.filter}>
       <div className={styles.dropdownWrapper}>
@@ -28,6 +32,15 @@ export default function Filter({
           </button>
           {toggleOpen && (
             <div className={styles.panel}>
+              <div className={styles.searchBox}>
+                <input
+                  className={styles.searchInput}
+                  value={research}
+                  onChange={(e) => setResearch(e.target.value)}
+                  aria-label={`Rechercher dans ${title}`}
+                ></input>
+                <Image src={'/icons/loupe.svg'} height={14} width={14} alt=''></Image>
+              </div>
               <ul className={styles.selectedList}>
                 {filterListe[type].map((value, key) => (
                   <li className={styles.selectedItem} key={key}>
@@ -36,7 +49,7 @@ export default function Filter({
                 ))}
               </ul>
               <ul className={styles.list}>
-                {tagsAvailable.map((tag) => {
+                {tagsAvailableFiltered.map((tag) => {
                   return (
                     <li key={tag}>
                       <button className={styles.item} onClick={() => ajouterTag(type, tag)}>

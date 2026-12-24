@@ -4,12 +4,9 @@ import RecetteCard from './RecetteCard'
 import { useState } from 'react'
 import styles from './RecetteGrille.module.css'
 import Filter from './Filter'
+import normaliserTexte from '../utils/normaliserTexte'
 
 export default function RecetteGrille({ recipes }) {
-  const normaliserTexte = (texte) => {
-    return texte.toLowerCase()
-  }
-
   const [filterListe, setFilterListe] = useState({
     ingredients: [],
     appliance: [],
@@ -63,9 +60,9 @@ export default function RecetteGrille({ recipes }) {
     return !filterListe.ustensils.includes(ustensilsUnique)
   })
   const FilterOptions = [
-    { type: 'ingredients', title: 'Ingredient', tags: ingredientsDisponible },
+    { type: 'ingredients', title: 'Ingrédients', tags: ingredientsDisponible },
+    { type: 'appliance', title: 'Appareils', tags: applianceDisponible },
     { type: 'ustensils', title: 'Ustensiles', tags: ustensilsDisponible },
-    { type: 'appliance', title: 'Appliance', tags: applianceDisponible },
   ]
   const ajouterTag = (type, tag) => {
     setFilterListe({ ...filterListe, [type]: [...filterListe[type], tag] })
@@ -92,7 +89,9 @@ export default function RecetteGrille({ recipes }) {
             />
           ))}
         </div>
-        <p className={styles.count}></p>
+        <p className={styles.count}>
+          {recetteFiltre.length} {recetteFiltre.length > 1 ? 'recettes' : 'recette'}
+        </p>
       </div>
       <div className={styles.recipesGrid}>
         {recetteFiltre.map((recipe) => (
