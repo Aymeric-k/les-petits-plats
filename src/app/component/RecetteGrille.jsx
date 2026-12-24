@@ -6,14 +6,22 @@ import styles from './RecetteGrille.module.css'
 import Filter from './Filter'
 import normaliserTexte from '../utils/normaliserTexte'
 
-export default function RecetteGrille({ recipes }) {
+export default function RecetteGrille({ recipes, recherche }) {
   const [filterListe, setFilterListe] = useState({
     ingredients: [],
     appliance: [],
     ustensils: [],
   })
+
+  const rechercheActive = recherche.length >= 3 ? normaliserTexte(recherche) : ''
+
   const recetteFiltre = recipes.filter(
     (recette) =>
+      (normaliserTexte(recette.name).includes(rechercheActive) ||
+        normaliserTexte(recette.description).includes(rechercheActive) ||
+        recette.ingredients.some((ingredient) =>
+          normaliserTexte(ingredient.ingredient).includes(rechercheActive)
+        )) &&
       filterListe.appliance.every(
         (appliance) => normaliserTexte(recette.appliance) === normaliserTexte(appliance)
       ) &&

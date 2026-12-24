@@ -1,19 +1,21 @@
+'use client'
 import Image from 'next/image'
 import styles from './Header.module.css'
 import Link from 'next/link'
 
-// Props size, children
-export default function Header({ size = 'large', page }) {
+export default function Header({ size = 'large', page, recherche, setRecherche }) {
   const searchComponent = () => {
     return (
       <>
         <h1 className={styles.title}>
           Découvrez nos recettes du quotidien, simples et délicieuses
         </h1>
-        <form action='' className={styles.search}>
+        <form className={styles.search} onSubmit={(e) => e.preventDefault()}>
           <input
             type='text'
             className={styles.searchInput}
+            value={recherche}
+            onChange={(e) => setRecherche(e.target.value)}
             placeholder='Rechercher une recette, un ingrédient, ...'
             aria-label='Barre de recherche'
           />
