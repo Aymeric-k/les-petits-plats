@@ -30,20 +30,20 @@ export default function RecetteGrille({ recipes }) {
       )
   )
   const recettesAppliance = recetteFiltre.map((recette) => {
-    return normaliserTexte(recette.appliance)
+    return recette.appliance.toLowerCase()
   })
   const recettesApplianceUnique = [...new Set(recettesAppliance)]
 
   const recettesUstensils = recetteFiltre.flatMap((recette) => {
     return recette.ustensils.map((ustensil) => {
-      return normaliserTexte(ustensil)
+      return ustensil.toLowerCase()
     })
   })
   const recetteUstensilsUnique = [...new Set(recettesUstensils)]
 
   const recettesIngredients = recetteFiltre.flatMap((recette) => {
     const recetteIngredientFiltre = recette.ingredients.map((ingredient) => {
-      return normaliserTexte(ingredient.ingredient)
+      return ingredient.ingredient.toLowerCase()
     })
     return recetteIngredientFiltre
   })

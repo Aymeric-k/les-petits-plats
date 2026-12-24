@@ -14,7 +14,7 @@ export default function Filter({
   const [toggleOpen, setToggleOpen] = useState(false)
   const [research, setResearch] = useState('')
   const tagsAvailableFiltered = tagsAvailable.filter((tag) =>
-    tag.includes(normaliserTexte(research))
+    normaliserTexte(tag).includes(normaliserTexte(research))
   )
   return (
     <div className={styles.filter}>
