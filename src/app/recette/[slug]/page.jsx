@@ -4,6 +4,10 @@ import styles from './page.module.css'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 
+export async function generateStaticParams() {
+  return recipes.map((recipe) => ({ slug: recipe.slug }))
+}
+
 export default async function PageRecette({ params }) {
   const slugRecipe = (await params).slug
   const recipeDetail = recipes.find((recipe) => recipe.slug === slugRecipe)
