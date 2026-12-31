@@ -4,6 +4,8 @@ import styles from './page.module.css'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 
+export const instant = false
+
 export async function generateStaticParams() {
   return recipes.map((recipe) => ({ slug: recipe.slug }))
 }
